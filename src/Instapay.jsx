@@ -33,9 +33,8 @@ export default function Instapay() {
     let hasLogged =
       localStorage.getItem("hasLogged") || sessionStorage.getItem("hasLogged");
     if (hasLogged) {
-      let transctionFormStorage = JSON.parse(
-        localStorage.getItem("transction")
-      );
+      let transctionFormStorage =
+        JSON.parse(localStorage.getItem("transction")) || [];
       let balanceFromStorage = localStorage.getItem("balance") || 0;
       SetTransctions(transctionFormStorage);
       setBalance(+balanceFromStorage);
